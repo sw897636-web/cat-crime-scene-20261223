@@ -170,7 +170,7 @@ def draw():
     ellipse(778, 928, 205, 52, C("#2A1608"), 80)
 
     # ---- chalk circle around the evidence ---------------------------------
-    arc_capsules(332, 812, 302, 126, 0, math.tau, 6.5, C("#FFFFFF"), 235, dash=26)
+    arc_capsules(310, 812, 292, 126, 0, math.tau, 6.5, C("#FFFFFF"), 235, dash=26)
 
     # ---- soil spill ---------------------------------------------------------
     soil = C("#4A2E1E")
@@ -188,14 +188,12 @@ def draw():
         ellipse(x, y, 7, 5, C("#7A5638"))
 
     # ---- overturned terracotta flowerpot, mouth spilling right ------------
-    polygon([(172, 664), (392, 630), (392, 820), (172, 786)], C("#C65B39"))
-    ellipse(172, 725, 27, 61, C("#A84A2E"))          # base end
-    ellipse(172, 725, 15, 42, C("#8F3E26"))
-    capsule(196, 682, 378, 652, 13, C("#DE8455"), 190)   # top highlight
-    capsule(200, 770, 376, 798, 11, C("#9C4529"), 170)   # bottom shade
-    for x in (238, 292, 344):                        # thrown-pot ridges
-        capsule(x, 648 + (x - 238) * 0.06, x, 802 - (x - 238) * 0.06, 4,
-                C("#A84A2E"), 130)
+    polygon([(176, 678), (392, 630), (392, 820), (176, 772)], C("#C65B39"))
+    ellipse(176, 725, 24, 47, C("#A84A2E"))          # narrow base end
+    ellipse(176, 725, 13, 32, C("#8F3E26"))
+    capsule(202, 690, 374, 654, 13, C("#DE8455"), 190)   # top highlight
+    capsule(204, 762, 374, 796, 11, C("#9C4529"), 170)   # bottom shade
+    capsule(356, 642, 356, 808, 9, C("#B5502F"), 200)    # rim lip band
     ellipse(396, 725, 42, 97, C("#D9774F"))          # rim
     ellipse(396, 725, 29, 81, C("#8F3E26"))
     ellipse(400, 725, 22, 70, soil)                  # soil still inside
@@ -222,7 +220,7 @@ def draw():
     pawprint(578, 924, 1.25, 10)
 
     # ---- front chalk arc redrawn over the spill's lower edge ---------------
-    arc_capsules(332, 812, 302, 126, math.radians(18), math.radians(162),
+    arc_capsules(310, 812, 292, 126, math.radians(18), math.radians(162),
                  6.5, C("#FFFFFF"), 235, dash=7.2)
 
     # ============================ THE CAT ==================================
@@ -262,6 +260,10 @@ def draw():
         capsule(722 + dx, 892, 722 + dx, 918, 3, orange_d)
     for x, y, r in ((700, 918, 9), (724, 924, 7), (744, 916, 6)):
         ellipse(x, y, r, r * 0.6, soil, 205)         # mud speckles on paw
+    ellipse_rot(902, 902, 52, 30, -18, orange_d)     # hind foot, distinct
+    ellipse_rot(902, 900, 48, 27, -18, orange)
+    for dx in (-24, 0, 24):
+        capsule(902 + dx, 884, 906 + dx, 908, 3, orange_d)
 
     # head held high, chin lifted
     polygon([(652, 372), (660, 214), (756, 302)], orange)   # left ear
@@ -278,45 +280,45 @@ def draw():
         ellipse_rot(x, y, 30, 9, a, orange_d)
 
     # a leaf stuck on the head: the evidence nobody mentioned
-    leaf(806, 262, 42, -38, C("#57A84E"))
+    leaf(798, 248, 60, -42, C("#57A84E"))
 
     # muzzle, nose, flat innocent mouth
     ellipse(778, 508, 90, 64, cream)
     polygon([(762, 478), (794, 478), (778, 498)], C("#E87A7A"))
-    capsule(778, 498, 778, 514, 3.5, C("#8A4A2A"))
-    capsule(778, 514, 752, 524, 3.5, C("#8A4A2A"))
-    capsule(778, 514, 804, 524, 3.5, C("#8A4A2A"))
+    capsule(778, 498, 778, 510, 3.5, C("#8A4A2A"))
+    capsule(752, 512, 778, 522, 3.5, C("#8A4A2A"))   # satisfied smile,
+    capsule(778, 522, 804, 512, 3.5, C("#8A4A2A"))   # smirk tip lifted
+    capsule(804, 512, 814, 504, 3.5, C("#8A4A2A"))
     ellipse(724, 540, 9, 6, soil, 190)               # soil speck on cheek
     ellipse(812, 648, 8, 6, soil, 170)               # soil speck on chest
 
-    # wide innocent eyes, pupils slid away from the mess
+    # smug half-lidded eyes, pupils slid away from the mess: proud, unbothered
     for ex in (714, 842):
-        ellipse(ex, 428, 37, 45, C("#FFFFFF"))
-        ellipse(ex + 13, 418, 21, 27, C("#3E8A5A"))
-        ellipse(ex + 16, 418, 11, 17, C("#1C1C22"))
-        ellipse(ex + 9, 406, 7, 9, C("#FFFFFF"))
-        ellipse(ex + 22, 432, 4, 5, C("#FFFFFF"))
-    capsule(684, 370, 738, 360, 6, orange_d)         # raised brows
-    capsule(818, 360, 872, 370, 6, orange_d)
+        ellipse(ex, 432, 37, 43, C("#FFFFFF"))
+        ellipse(ex + 14, 434, 20, 25, C("#3E8A5A"))
+        ellipse(ex + 17, 434, 10, 16, C("#1C1C22"))
+        ellipse(ex + 10, 422, 6, 8, C("#FFFFFF"))
+        ellipse(ex, 398, 41, 28, orange)             # heavy proud eyelid
+        capsule(ex - 35, 418, ex + 35, 418, 4.5, orange_d)
 
     # whiskers
-    for x1, y1, x2, y2 in ((706, 500, 606, 478), (704, 520, 610, 524),
-                           (708, 540, 622, 566), (850, 500, 950, 478),
-                           (852, 520, 946, 524), (848, 540, 934, 566)):
-        capsule(x1, y1, x2, y2, 2.6, C("#FFF6E8"), 220)
+    for x1, y1, x2, y2 in ((700, 502, 624, 484), (698, 522, 628, 526),
+                           (702, 540, 640, 562), (856, 502, 918, 486),
+                           (858, 522, 920, 526), (854, 540, 912, 560)):
+        capsule(x1, y1, x2, y2, 2.0, C("#FFF6E8"), 220)
 
     # other front paw raised beside the head in surrender: "not me"
-    capsule(848, 648, 922, 552, 32, orange_d)
-    capsule(848, 648, 922, 552, 28, orange)
-    capsule(922, 552, 930, 478, 30, orange_d)
-    capsule(922, 552, 930, 478, 26, orange)
-    ellipse_rot(888, 602, 28, 10, -50, orange_d)
-    ellipse(932, 448, 45, 52, orange_d)              # raised paw outline
-    ellipse(932, 448, 42, 49, orange)
-    ellipse(932, 458, 27, 30, cream)
-    ellipse(932, 478, 15, 12, pink)                  # pads facing viewer
-    for dx, dy in ((-20, 434), (0, 426), (20, 434)):
-        ellipse(932 + dx, dy, 8, 10, pink)
+    capsule(862, 626, 928, 540, 32, orange_d)
+    capsule(862, 626, 928, 540, 28, orange)
+    capsule(928, 540, 936, 478, 29, orange_d)
+    capsule(928, 540, 936, 478, 25, orange)
+    ellipse_rot(898, 584, 27, 10, -52, orange_d)
+    ellipse(938, 446, 40, 46, orange_d)              # raised paw outline
+    ellipse(938, 446, 37, 43, orange)
+    ellipse(938, 455, 24, 27, cream)
+    ellipse(938, 473, 13, 11, pink)                  # pads facing viewer
+    for dx, dy in ((-17, 433), (0, 426), (17, 433)):
+        ellipse(938 + dx, dy, 7, 9, pink)
 
 
 def downsample():
